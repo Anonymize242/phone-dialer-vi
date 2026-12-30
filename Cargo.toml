@@ -1,0 +1,32 @@
+[package]
+name = "viper-phone-dialer"
+description = "A dial pad on the phone: call 911 and an operator sends police, fire or an ambulance."
+version = "0.3.9"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_phone_dialer"
+crate-type = ["cdylib"]
+
+[features]
+# Exports a check of the phone's screen for lmb-loader's test; never in a released file.
+selftest = []
+
+[dependencies]
+viper = { git = "https://gitlab.com/viper-mods-group/viper", rev = "ccc29904d46075e29bb124cf489ebd71b4f67c0e" }
+viper-rt = { git = "https://gitlab.com/viper-mods-group/viper", rev = "ccc29904d46075e29bb124cf489ebd71b4f67c0e" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

@@ -1,0 +1,6 @@
+id = "phone-dialer"
+dll = "viper_phone_dialer.dll"
+name = "Phone Dialer"
+description = "A dial pad on the phone: call 911 and an operator sends police, fire or an ambulance."
+license = "GPL-3.0-or-later"
+abi = 2
